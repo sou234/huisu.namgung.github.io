@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday academic: calm, precise, personal
-   IDEA a scientific plate from a methods paper, the forest plot of her research question
-   PICTURE a forest plot where one average effect hides subgroups that differ
+   IDEA a research plan drawn as one diagram, shared problem to two applications to one goal
+   PICTURE a branching diagram from missing data to patients and regions to a better world
    COLOUR white ground, ink, carmine for the point that matters, prussian for the rest
    TYPE Literata for names and headings, Instrument Sans for text
    LAYOUT laptop: profile column left, plate right; phone: profile, plate, sections */
@@ -92,10 +92,28 @@ svg text{font:14px "Instrument Sans",system-ui,sans-serif;fill:var(--ink);paint-
 .exp p{margin:0}
 .rel{font-size:14px;color:var(--mute)}
 .rel a{margin-right:12px}
+.vision{gap:0}
+.vtop,.vgoal{border-radius:8px;padding:14px 16px}
+.vtop{background:var(--soft);border:1px solid var(--rule);margin-top:14px}
+.vtop b,.vcard b,.vgoal b{display:block;font-family:Literata,Georgia,serif;font-size:18px;font-weight:600;line-height:1.25}
+.vtop p,.vcard p,.vgoal p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:13px;padding:2px 10px;border-radius:99px;border:1px solid var(--rule);background:var(--bg);white-space:nowrap;color:var(--ink)}
+.fork{display:block;width:100%;height:28px;overflow:visible}
+.fork path{fill:none;stroke:var(--mute);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.vcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vcard{display:block;border:1px solid var(--rule);border-top:3px solid var(--blue);border-radius:8px;padding:14px 16px;color:var(--ink);text-decoration:none;background:var(--bg)}
+.vcard:hover,.vcard:focus-visible{border-color:var(--blue)}
+.vcard:hover b{color:var(--blue)}
+.vtag{display:block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:2px}
+.vgoal{background:color-mix(in srgb,var(--red) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--red) 35%,var(--bg))}
+.vgoal b{color:var(--red);font-size:20px}
+.vgoal p{color:var(--ink)}
 footer{padding:32px max(5vw,16px);border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:900px){.hero,.cols,.rt{grid-template-columns:minmax(0,1fr)}.proj{grid-template-columns:minmax(0,1fr)}.ri{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.ri{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vcols{grid-template-columns:minmax(0,1fr)}.fork{height:18px}.fork path{display:none}.fork{background:linear-gradient(var(--mute),var(--mute)) center/1.5px 100% no-repeat}}
 @media(max-width:600px){.grid2,.steps{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}nav a{padding:10px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{transition:none!important}}
 </style>
@@ -122,7 +140,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div>
     <h1>Huisu Namgung</h1>
     <p class="role">B.S. in Statistics (2026), Sungshin Women's University · Minor in Economics<br>Applying to MS programs in Statistics and Biostatistics for Fall 2027</p>
-    <p class="bio">I am a statistics graduate interested in a simple question with hard answers: when does an average effect describe the person in front of you, and when does it not? I plan to study causal inference and Bayesian methods and apply them to healthcare, especially to patients who are underrepresented in clinical trials.</p>
+    <p class="bio">I am a statistics graduate who studies how to reach trustworthy conclusions when data leaves people out. My work starts from two groups: patients that clinical trials overlook, and regions with the thinnest records. With causal inference, Bayesian methods and spatial statistics, I aim to build evidence that serves both, toward a world where neither a patient's age nor a child's birthplace decides the quality of care.</p>
     <p class="bio">This site shows the parts my application documents leave out: how my projects actually went, what broke, and what I learned from fixing it.</p>
     <div class="links">
       <a href="#projects">Projects</a>
@@ -135,10 +153,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div><b>2026</b><span>Project Excellence Award, Mirae Asset</span></div>
     </div>
   </div>
-  <figure class="plate" style="margin:0">
-    <h3>One average, many patients</h3>
-    <div class="fig"><svg id="forest" role="img" aria-label="Forest plot: the overall effect looks beneficial, but subgroups differ and the smallest subgroup has a very wide interval"></svg></div>
-    <figcaption class="cap">The question behind my research interests. The overall estimate favours treatment, yet a small subgroup is too uncertain to call. Illustrative numbers, not real study data.</figcaption>
+  <figure class="plate vision" style="margin:0" aria-label="Research vision diagram">
+    <h3>My research in one picture</h3>
+    <div class="vtop">
+      <b>The common problem</b>
+      <p>Data often leaves out the people that decisions affect most.</p>
+      <div class="chips"><span>unrecorded confounders</span><span>missing records</span><span>analyst choices</span></div>
+    </div>
+    <svg class="fork" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V8C50 16 25 14 25 28M50 8C50 16 75 14 75 28"/></svg>
+    <div class="vcols">
+      <a class="vcard" href="#rwd">
+        <span class="vtag">In biostatistics</span>
+        <b>Patients trials overlook</b>
+        <p>Elderly patients make up most cancer cases but a minority of trial participants. How do survival benefit and severe side effects change for them?</p>
+        <div class="chips"><span>causal inference</span><span>transportability</span><span>survival analysis</span></div>
+      </a>
+      <a class="vcard" href="#spatial">
+        <span class="vtag">In statistics</span>
+        <b>Regions with the thinnest records</b>
+        <p>Child mortality differs between neighbouring regions, yet sanitation and income often go unrecorded. What truly drives each gap?</p>
+        <div class="chips"><span>spatial causal inference</span><span>Bayesian imputation</span><span>sensitivity analysis</span></div>
+      </a>
+    </div>
+    <svg class="fork" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0C25 14 50 12 50 20V28M75 0C75 14 50 12 50 20"/></svg>
+    <div class="vgoal">
+      <b>A better world</b>
+      <p>Evidence that includes everyone, so every patient receives a treatment whose benefits outweigh its harms, and help reaches the places that need it most.</p>
+    </div>
   </figure>
 </div></section>
 
@@ -201,30 +242,30 @@ const ic={
   spatial:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44s14-13 14-25a14 14 0 0 0-28 0c0 12 14 25 14 25z"/><circle cx="24" cy="19" r="5"/></svg>'
 };
 const topics=[
-  {id:'causal',t:'Causal Inference',kw:'heterogeneous treatment effects, confounding, sensitivity analysis',
-   q:'Which patients benefit from a treatment, and which are harmed by it?',
-   p:['A randomized trial gives strong evidence for the average treatment effect. Doctors, however, treat individual patients, and the same drug can help one person and send another back to the hospital. I plan to study methods that estimate how treatment effects change with patient characteristics such as age, comorbidities and tumour features.',
-      'I am especially interested in subgroups for whom severe side effects may outweigh the benefits, and in how much an estimate would change if an important confounder went unmeasured.'],
-   e:'My survey project found an association between conspicuous consumption and waiting in line, but cross-sectional data could not show which came first. In the green onion project, unmeasured seasonal demand blocked a causal reading. Both limits pushed me toward formal causal inference.',
-   rel:['rwd','bayesian']},
-  {id:'rwd',t:'Real-World Data',kw:'electronic health records, generalizing trial results, underrepresented patients',
-   q:'Can results from a small, selected early trial carry over to the patients who actually receive the drug?',
-   p:['Clinical trials often exclude older adults, patients with several conditions, and people with rare cancers or rare diseases. Electronic health records include these patients, but treatments in routine care are not randomly assigned.',
-      'I plan to learn how real-world data can complement trial evidence, and how to judge when an estimate from observational data deserves trust.'],
-   e:'During my internship at Mirae Asset Securities, I rebalanced portfolios that included biotech stocks. Their prices moved on clinical trial news far more than on financial figures, which made me ask how reliable early trial results really are for the wider patient population.',
+  {id:'causal',t:'Causal Inference',kw:'confounding, heterogeneous treatment effects, sensitivity analysis',
+   q:'When can an observed relationship be trusted as a true effect?',
+   p:['An association can mix the effects of several causes, and a decision built on the wrong cause can do harm. A buyer may misjudge prices, a clinician may overrate a treatment, and a government may send resources to the wrong place.',
+      'I plan to study methods that separate true causal effects from confounded associations, estimate how effects differ across people, and measure how much a conclusion would change if a key confounder went unrecorded or an analyst made a different choice.'],
+   e:'In my green onion project, seasonal demand moved with the weather, but the data never recorded demand, so I could not isolate the effect of weather. At Mirae Asset Securities, a 0.5 percentage point threshold my team chose decided which trades appeared on the dashboard. Missing data and analyst choices both shape conclusions.',
+   rel:['rwd','spatial']},
+  {id:'rwd',t:'Real-World Data',kw:'clinical trials, transportability, survival analysis',
+   q:'How can trial and real-world data be combined to estimate survival benefit and severe toxicity for elderly patients?',
+   p:['Elderly patients make up most cancer cases but a minority of trial participants, and age can change how a patient responds to a drug. Randomized trials guard against confounding but include few elderly patients, while real-world data captures them but loses the protection of randomization.',
+      'I plan to learn survival analysis and causal inference methods, including transportability analysis, to carry trial results to the patients who actually receive treatment, and to use sensitivity analysis to check how unmeasured confounders could change the estimates.'],
+   e:'During my internship, biotech stock prices reacted sharply to clinical trial news. Looking into trial outcomes, I learned how often drugs that looked promising in small, selected early trials later failed, and I became drawn to the problem of generalizing from small samples.',
    rel:['causal','bayesian']},
-  {id:'bayesian',t:'Bayesian Methods',kw:'small subgroups, borrowing strength, quantifying uncertainty',
-   q:'How can we learn something useful about a subgroup with only a handful of patients?',
-   p:['When a trial includes only a few patients with a rare tumour type, the estimate for that group is too uncertain to guide decisions. Hierarchical Bayesian models let small groups borrow information from similar groups, and they express the remaining uncertainty directly.',
-      'I see Bayesian methods as the natural partner to heterogeneous treatment effect estimation, especially for rare diseases.'],
-   e:'The forest plot on my home page shows this problem. The overall result looks clear, yet the smallest subgroup spans both benefit and harm.',
-   rel:['causal','rwd']},
-  {id:'spatial',t:'Spatial Statistics',kw:'regional disparities, sanitation, health in developing regions',
-   q:'How much does the place a person is born decide the health they can expect?',
-   p:['Health outcomes and living conditions differ sharply between regions and countries. Spatial statistics models how outcomes cluster by place and how nearby areas influence each other.',
-      'I plan to study these methods to measure regional gaps in health and sanitation, with a focus on developing regions in Southeast Asia and Africa.'],
-   e:'In 2014, I baked bread for residents of Payatas, a village beside a landfill in the Philippines. A one-per-person rule meant I could not give more to the small children, and the poor sanitation I saw there still shapes what I want my work to change.',
-   rel:['causal']}
+  {id:'bayesian',t:'Bayesian Methods',kw:'missing records, small subgroups, quantifying uncertainty',
+   q:'How can we reach honest conclusions when records are incomplete or groups are small?',
+   p:['The places and patients I care about most often have the least data. Bayesian models can fill missing records, let small groups borrow information from similar groups, and carry the remaining uncertainty into the final answer.',
+      'I see Bayesian methods as the tool that connects both of my applications, from small subgroups of elderly patients to regions where sanitation and income go unrecorded.'],
+   e:'In my green onion project, I had to handle market holidays and gaps in the weather records myself. Each choice about missing values affected the result, and I want a principled way to make those choices and report their uncertainty.',
+   rel:['spatial','rwd']},
+  {id:'spatial',t:'Spatial Statistics',kw:'unmeasured spatial confounding, regional health gaps, sanitation',
+   q:'How much do unmeasured spatial confounding and different definitions of sanitation change the estimated effect of sanitation on child mortality?',
+   p:['In developing regions, child mortality can differ sharply between neighbouring areas. Sanitation, income and distance to care are often missing from the records, and even sanitation itself can be defined in many ways. Because nearby regions share many unrecorded factors, a standard regression can credit a health gap to the wrong cause.',
+      'I plan to combine spatial causal inference, Bayesian imputation for missing records, and sensitivity analysis across alternative definitions, using low-resource survey data such as the Demographic and Health Surveys. The goal is a framework any field with spatial data can use, so policymakers know both where to act and how confident to be.'],
+   e:'In 2014, I handed out bread in Payatas, a neighbourhood beside a garbage dump in the Philippines, where poor sanitation was part of daily life. Years later, I realized that the regions with the largest gaps often keep the poorest records.',
+   rel:['causal','bayesian']}
 ];
 const T=Object.fromEntries(topics.map(x=>[x.id,x]));
 document.getElementById('interestgrid').innerHTML=topics.map(x=>`<a href="#${x.id}">${ic[x.id]}<h3>${esc(x.t)}</h3><p>${esc(x.kw)}</p><span class="more">Read more</span></a>`).join('');
@@ -288,38 +329,6 @@ document.getElementById('aboutlist').innerHTML=[
 ].map(li).join('');
 document.getElementById('skills').innerHTML=['R','SAS','Python','SQL','STATA','Tableau','PyTorch','TensorFlow','Streamlit','SQLD','ADsP'].map(x=>`<span>${esc(x)}</span>`).join('');
 
-const rows=[
-  {g:'All patients',n:'n = 840',e:-0.30,l:-0.42,u:-0.18,all:1},
-  {g:'Age under 65',n:'n = 610',e:-0.38,l:-0.52,u:-0.24},
-  {g:'Age 65 and over',n:'n = 230',e:-0.12,l:-0.36,u:0.12},
-  {g:'No comorbidity',n:'n = 520',e:-0.36,l:-0.51,u:-0.21},
-  {g:'Comorbidity',n:'n = 320',e:-0.20,l:-0.40,u:0.00},
-  {g:'Rare tumour type',n:'n = 14',e:0.10,l:-0.62,u:0.82,hi:1}
-];
-const s=document.getElementById('forest');
-const draw=()=>{
-  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const narrow=W<520,L=narrow?118:170,R=16,T=12,B=44;
-  const x0=-0.8,x1=0.9,X=v=>L+(v-x0)/(x1-x0)*(W-L-R);
-  const rh=(H-T-B)/rows.length,Y=i=>T+rh*(i+.5);
-  let o='';
-  const ticks=narrow?[-0.5,0,0.5]:[-0.75,-0.5,-0.25,0,0.25,0.5,0.75];
-  ticks.forEach(t=>{o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" stroke="var(--rule)" stroke-width="${t===0?0:1}"/><text x="${X(t)}" y="${H-B+20}" text-anchor="middle" fill="var(--mute)">${t}</text>`});
-  o+=`<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1.5"/>`;
-  o+=`<text x="${X(-0.4)}" y="${H-6}" text-anchor="middle" fill="var(--mute)">favours treatment</text><text x="${X(0.45)}" y="${H-6}" text-anchor="middle" fill="var(--mute)">favours control</text>`;
-  rows.forEach((r,i)=>{
-    const y=Y(i),c=r.hi?'var(--red)':'var(--blue)';
-    if(r.all)o+=`<line x1="0" x2="${W}" y1="${y+rh/2}" y2="${y+rh/2}" stroke="var(--rule)"/>`;
-    o+=`<text x="0" y="${y-2}" font-weight="${r.all?600:400}">${narrow?r.g.replace('Age ','').replace('and over','+').replace('Rare tumour type','Rare tumour'):r.g}</text><text x="0" y="${y+15}" fill="var(--mute)" font-size="13">${r.n}</text>`;
-    o+=`<line x1="${X(r.l)}" x2="${X(r.u)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="${r.hi?3:2}"/>`;
-    o+=r.all?`<path class="dot" d="M${X(r.l)} ${y}L${X(r.e)} ${y-8}L${X(r.u)} ${y}L${X(r.e)} ${y+8}Z" fill="var(--ink)"/>`:`<rect class="dot" x="${X(r.e)-6}" y="${y-6}" width="12" height="12" fill="${c}"/>`;
-  });
-  const hy=Y(rows.length-1);
-  if(!narrow&&X(0.82)+8<W-150)o+=`<text x="${X(0.82)+10}" y="${hy+5}" fill="var(--red)">too uncertain to call</text>`;
-  else o+=`<text x="${W-R}" y="${hy-14}" text-anchor="end" fill="var(--red)" font-size="13">too uncertain</text>`;
-  s.innerHTML=o;
-};
-const ro=new ResizeObserver(draw);ro.observe(s);
 route();
 }
 </script>
